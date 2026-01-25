@@ -47,4 +47,17 @@ export class ArticleController {
       });
     }
 }
+  
+  static async deleteArticle(req, res){
+    const {id} = req.params;
+    if(id){
+      return res.status(400).json({success: false, message: "El parametro id está vacío."})
+    }
+    const response = await ArticleModel.delete(id);
+    const {http_status, ...data} = response;
+    if(!response.success){
+      return res.status(http_status).json(data);
+    }
+    return res.status(http_status).json(data)
+  }
 }
