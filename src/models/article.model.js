@@ -68,4 +68,18 @@ export class ArticleModel {
       };
     }
   }
+
+  static async delete(id){
+    try {
+      const query = `DELETE FROM articles WHERE id = ?`;
+      const [response] = await db.promise().query(query, [id]);
+      if(response.affectedRows === 0){
+        return {success: false, http_status: 404, message: "No se encontró el articulo"}
+      }
+      return {success: true, http_status: 200, message: "El articulo fue eliminado correctamente"}
+    } catch (error) {
+      console.error("Error al eliminar articulo: ", error)
+      return {success:false, http_status:500, message: "Error interno."}
+    }
+  }
 }
